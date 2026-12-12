@@ -1,0 +1,45 @@
+
+name: Build APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Accept Android licenses
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Build
+        run: |
+          bash gradlew :Hyper_Launcher_v3:assembleFullProguardNoDebug --stacktrace
+
+      - name: Upload ARM64 APK
+        uses: actions/upload-artifact@v5
+        with:
+          name: apk-arm64
+          path: Hyper_Launcher_v3/build/outputs/apk/full/proguardNoDebug/*arm64-v8a.apk
+          if-no-files-found: error
+
+      - name: Upload all APKs
+        uses: actions/upload-artifact@v5
+        with:
+          name: apk-all
+          path: Hyper_Launcher_v3/build/outputs/apk/full/proguardNoDebug/*.apk
+          if-no-files-found: error
