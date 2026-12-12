@@ -28,18 +28,18 @@ jobs:
 
       - name: Build
         run: |
-          bash gradlew :Hyper_Launcher_v3:assembleFullProguardNoDebug --stacktrace
+          bash gradlew :Hyper_Launcher_v3:assembleFullGplay --stacktrace
 
       - name: Upload ARM64 APK
         uses: actions/upload-artifact@v5
         with:
           name: apk-arm64
-          path: Hyper_Launcher_v3/build/outputs/apk/full/proguardNoDebug/*arm64-v8a.apk
+          path: Hyper_Launcher_v3/build/outputs/apk/full/gplay/*arm64-v8a.apk
           if-no-files-found: error
 
       - name: Upload all APKs
         uses: actions/upload-artifact@v5
         with:
           name: apk-all
-          path: Hyper_Launcher_v3/build/outputs/apk/full/proguardNoDebug/*.apk
+          path: Hyper_Launcher_v3/build/outputs/apk/full/gplay/*.apk
           if-no-files-found: error
